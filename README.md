@@ -1,15 +1,20 @@
 # Minimum Spanning Tree Blitz — Fastest Exact Solver
 
-[![Bounty](https://make.fun/bounty/u-hamsyh-minimum-spanning-tree-blitz-fastest-solver-0ebf78fa/badge)](https://make.fun/bounty/u-hamsyh-minimum-spanning-tree-blitz-fastest-solver-0ebf78fa)
-[![Rank](https://make.fun/bounty/u-hamsyh-minimum-spanning-tree-blitz-fastest-solver-0ebf78fa/rank/badge)](https://make.fun/bounty/u-hamsyh-minimum-spanning-tree-blitz-fastest-solver-0ebf78fa)
-[![Prize Pool](https://make.fun/bounty/u-hamsyh-minimum-spanning-tree-blitz-fastest-solver-0ebf78fa/prize/badge)](https://make.fun/bounty/u-hamsyh-minimum-spanning-tree-blitz-fastest-solver-0ebf78fa)
+
+[![make.fun](https://make.fun/badge/u-hamsyh-minimum-spanning-tree-blitz-fastest-solver-0ebf78fa.svg)](https://make.fun/bounty/u-hamsyh-minimum-spanning-tree-blitz-fastest-solver-0ebf78fa?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-minimum-spanning-tree-blitz-fastest-solver-0ebf78fa)
+[![rank](https://make.fun/badge/u-hamsyh-minimum-spanning-tree-blitz-fastest-solver-0ebf78fa/lolsjjj/makefun-mst-20261211/rank.svg)](https://make.fun/bounty/u-hamsyh-minimum-spanning-tree-blitz-fastest-solver-0ebf78fa/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-minimum-spanning-tree-blitz-fastest-solver-0ebf78fa)
+[![reward](https://make.fun/badge/u-hamsyh-minimum-spanning-tree-blitz-fastest-solver-0ebf78fa/lolsjjj/makefun-mst-20261211/reward.svg)](https://make.fun/bounty/u-hamsyh-minimum-spanning-tree-blitz-fastest-solver-0ebf78fa?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-minimum-spanning-tree-blitz-fastest-solver-0ebf78fa)
+
 
 Exact MST solver for [Minimum Spanning Tree Blitz: Fastest Solver Wins](https://make.fun/bounty/u-hamsyh-minimum-spanning-tree-blitz-fastest-solver-0ebf78fa) ($2 prize pool, 10 paid places).
 
+
 ## Task
+
 
 Read one undirected weighted graph and write the total weight of its
 minimum spanning tree, or `-1` when the graph is not connected.
+
 
 - Input: first line `n m`, then `m` lines `u v w` (0-based vertices,
   `0 <= w < 2**62`). Loops and repeated edges may occur; a one-vertex
@@ -19,9 +24,12 @@ minimum spanning tree, or `-1` when the graph is not connected.
   Locally, when stdin carries data, it reads from stdin and prints the
   answer to stdout instead.
 
+
 ## Algorithm
 
+
 Kruskal's algorithm with union-find — the exact MST, nothing approximate:
+
 
 - **Fast parse:** `map(int, data.split())` with one `zip` over the same
   iterator builds the edge list at C speed.
@@ -34,7 +42,9 @@ Kruskal's algorithm with union-find — the exact MST, nothing approximate:
 - **Exact integers only:** no floats anywhere, so weights near 2^62 and
   answers past 2^63 stay exact.
 
+
 ## Speed (local, Python 3.12, loaded VM)
+
 
 | Test | Solve-only | Wall incl. start |
 | --- | --- | --- |
@@ -46,19 +56,16 @@ Kruskal's algorithm with union-find — the exact MST, nothing approximate:
 | Tiny weights 1–3 (27,720 / 87,120) | ~0.14 s | ~0.19 s |
 | Disconnected (49,800 / 59,000) | ~0.11 s | ~0.15 s |
 
+
 Hidden-test caps are 1.05–1.28 s wall per test. Correctness was checked
 against an independent heap-Prim implementation on 300 random small graphs
 plus targeted edge cases (loops, zero weights, repeated edges, weights at
 2^53/2^62−1, answers past 2^63, disconnected graphs).
 
+
 ## Run
+
 
 ```sh
 python3 main.py < graph.in
 ```
-
-Standard library only; Python 3.13 in grading (developed/tested on 3.12).
-
-## License
-
-MIT — see [LICENSE](LICENSE).
